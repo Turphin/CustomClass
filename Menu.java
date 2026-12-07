@@ -1,4 +1,3 @@
-import java.util.ArrayList;
 import java.util.HashMap;
 
 public class Menu {
@@ -14,6 +13,7 @@ public class Menu {
       this.cuisine = "Fast Food";
       this.items = new HashMap<String, MenuItem>();
       items.put("Big Mac", new MenuItem());
+      special = items.get("Big Mac");
    }
 
    public Menu (String restaurauntName) {
@@ -44,6 +44,12 @@ public class Menu {
          System.out.println("ERROR: " + name + " already exists on the menu!");
       }
    }
+
+   public void addItem (MenuItem item) {
+      if (items.get(item.getName()) == null) {
+         items.put(item.getName(), item);
+      }
+   }
    
    public void addBurger () {
       if (items.get("Cheeseburger") == null) {
@@ -68,8 +74,21 @@ public class Menu {
    public void printMenu () {
       System.out.println("----- " + restaurauntName + " -----");
       System.out.println("A " + cuisine + " restauraunt");
-      for (String i = items.keySet()) {
+      
+      for (String i : items.keySet()) {
+         if (items.get(i) == special) {System.out.println("!!!!! MENU SPECIAL !!!!!");}
          System.out.println(items.get(i).getMetadata());
       }
+   }
+
+   public String toString() {
+      String result = "";
+      result += "----- " + restaurauntName + " -----\n";
+      result += "A " + cuisine + " restauraunt\n";
+      for (String i : items.keySet()) {
+         if (items.get(i) == special) {result += "!!!!! MENU SPECIAL !!!!!\n";}
+         result += items.get(i).getMetadata() + "\n";
+      }
+      return result;
    }
 }

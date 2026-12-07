@@ -72,7 +72,7 @@ public class MenuItem {
       
       result += " - " + name + " - \n";
       result += "Type: " + course + " - " + "$" + retailCost + "\n";
-      result += "Time to prep: " + timeToPrep + "minutes";
+      result += "Time to prep: " + timeToPrep + " minutes";
       
       return result;
    }
@@ -80,5 +80,14 @@ public class MenuItem {
    // calculates the profit made from each item sale
    public double netProfit() {
       return retailCost - prodCost;
+   }
+
+   // returns metadata/menu listing as a string using toString()
+   public String toString() {
+      return getMetadata();
+   }
+
+   public String getName() {
+      return name;
    }
 }
