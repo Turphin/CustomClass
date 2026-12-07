@@ -6,8 +6,22 @@ public class Menu {
    private String restaurauntName;
    private String cuisine;
    private HashMap<String, MenuItem> items;
+   private MenuItem special;
    
    // constructors
+   public Menu () {
+      this.restaurauntName = "McDonald's";
+      this.cuisine = "Fast Food";
+      this.items = new HashMap<String, MenuItem>();
+      items.put("Big Mac", new MenuItem());
+   }
+
+   public Menu (String restaurauntName) {
+      this.restaurauntName = restaurauntName;
+      this.cuisine = "Fast Food";
+      this.items = new HashMap<String, MenuItem>();
+   }
+
    public Menu (String restaurauntName, String cuisine) {
       this.restaurauntName = restaurauntName;
       this.cuisine = cuisine;
@@ -51,5 +65,11 @@ public class Menu {
       return items.get(item).listIngredients();
    }
    
-   
+   public void printMenu () {
+      System.out.println("----- " + restaurauntName + " -----");
+      System.out.println("A " + cuisine + " restauraunt");
+      for (String i = items.keySet()) {
+         System.out.println(items.get(i).getMetadata());
+      }
+   }
 }

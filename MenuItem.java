@@ -71,7 +71,8 @@ public class MenuItem {
       String result = "";
       
       result += " - " + name + " - \n";
-      result += "Type: " + course + " - " + "$" + retailCost;
+      result += "Type: " + course + " - " + "$" + retailCost + "\n";
+      result += "Time to prep: " + timeToPrep + "minutes";
       
       return result;
    }
