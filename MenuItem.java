@@ -10,6 +10,9 @@ public class MenuItem {
    private int timeToPrep;
    private double prodCost;
    private double retailCost;
+
+   // static instance variable
+   private static int totalItems = 0;
    
    // constructors
    public MenuItem () {
@@ -26,6 +29,8 @@ public class MenuItem {
       ingredients.add("Ketchup");
       ingredients.add("Mayonnaise");
       ingredients.add("Lettuce");
+
+      MenuItem.totalItems++;
    }
    
    public MenuItem (String name, double retailCost) {
@@ -33,6 +38,8 @@ public class MenuItem {
       this.retailCost = retailCost;
       
       ingredients = new ArrayList<String>();
+
+      MenuItem.totalItems++;
    }
    
    public MenuItem (String name, String course, int timeToPrep, double prodCost, double retailCost) {
@@ -43,6 +50,8 @@ public class MenuItem {
       this.retailCost = retailCost;
       
       ingredients = new ArrayList<String>();
+
+      MenuItem.totalItems++;
    }
    
    // methods
@@ -89,5 +98,9 @@ public class MenuItem {
 
    public String getName() {
       return name;
+   }
+
+   public static int getTotalItems() {
+      return MenuItem.totalItems;
    }
 }
